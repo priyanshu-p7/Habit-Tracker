@@ -1,0 +1,21 @@
+import express from "express";
+import {
+    getHabits,
+    createHabit,
+    updateHabit,
+    deleteHabit,
+    archiveHabit,
+    reorderHabits
+} from "../controllers/habitController.js";
+import { protect } from "../middleware/auth.js";
+
+const router = express.Router();
+
+router.use(protect);
+
+router.route("/").get(getHabits).post(createHabit);
+router.route("/:id").put(updateHabit).delete(deleteHabit);
+router.route("/:id/archive").put(archiveHabit);
+router.route("/reorder").put(reorderHabits);
+
+export default router;
