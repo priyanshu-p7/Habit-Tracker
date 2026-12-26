@@ -105,7 +105,7 @@ export const archiveHabit = async (req, res) => {
         }
         habit.isAchieved = !habit.isAchieved;
         await habit.save();
-        res.status(200).json({ message: "Habit archived successfully" });
+        res.json(habit);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }

@@ -13,9 +13,11 @@ const router = express.Router();
 
 router.use(protect);
 
-router.route("/").get(getHabits).post(createHabit);
-router.route("/:id").put(updateHabit).delete(deleteHabit);
-router.route("/:id/archive").put(archiveHabit);
-router.route("/reorder").put(reorderHabits);
+router.get("/", getHabits);
+router.post("/", createHabit);
+router.put("/:id", updateHabit);
+router.delete("/:id", deleteHabit);
+router.put("/:id/archive", archiveHabit);
+router.put("/reorder", reorderHabits);
 
 export default router;
